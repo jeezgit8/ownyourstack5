@@ -1,0 +1,35 @@
+/* Scoped to the FAQ only; finale retains its original rules. */
+.oys-own #close .faq-editorial{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,7vw,110px);align-items:start;padding:clamp(65px,8vw,120px) 0;color:var(--paper);position:relative;isolation:isolate}
+.oys-own #close .faq-editorial::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#14252d;z-index:-1;pointer-events:none}
+.oys-own #close .faq-editorial-heading{position:sticky;top:110px;align-self:start;display:grid;gap:24px}
+.oys-own #close .faq-editorial .faq-h{max-width:12ch;margin:0;text-wrap:balance}
+.oys-own #close .faq-index{font:700 clamp(85px,12vw,180px)/.9 var(--display);letter-spacing:-.07em;color:#57b5c3;opacity:.25;display:block}
+.oys-own #close .faq-editorial .faq{margin:0;padding:0;list-style:none;display:grid;gap:clamp(20px,3vw,36px)}
+.oys-own #close .faq-editorial .faq li{margin:0;max-width:none;padding:0;border:0;background:none}
+.oys-own #close .faq-editorial .faq-toggle{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;text-align:left;background:none;border:0;padding:0;color:var(--paper);cursor:pointer;min-height:44px;font:600 var(--ce-sub)/1.3 var(--f-display)}
+.oys-own #close .faq-editorial .faq-toggle[aria-expanded=true]{color:var(--gold-hi)}
+.oys-own #close .faq-toggle:focus-visible{outline:2px solid var(--ce-blue);outline-offset:6px}
+.oys-own #close .faq-plus{position:relative;flex:0 0 18px;height:18px;color:var(--ce-blue)}
+.oys-own #close .faq-plus::before,.oys-own #close .faq-plus::after{content:"";position:absolute;top:8px;left:0;width:18px;height:2px;background:currentColor;border-radius:1px;transition:transform .3s ease,opacity .3s ease}
+.oys-own #close .faq-plus::after{transform:rotate(90deg)}
+.oys-own #close .faq-toggle[aria-expanded=true] .faq-plus::after{transform:rotate(0);opacity:0}
+.oys-own #close .faq-answer{overflow:hidden;display:grid;grid-template-rows:1fr;opacity:1}
+.oys-own #close .faq-answer-inner{min-height:0;overflow:hidden;padding-top:12px;color:#dce5e9;font:400 var(--ce-body)/1.6 var(--f-body)}
+.oys-own #close .faq-editorial.is-ready .faq-answer{transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .35s ease}
+.oys-own #close .faq-editorial.is-ready .faq-toggle[aria-expanded=false]+.faq-answer{grid-template-rows:0fr;opacity:0}
+.oys-own #close .faq-editorial.is-ready .faq-toggle[aria-expanded=false]+.faq-answer .faq-answer-inner{padding-top:0}
+.oys-own #close .faq-editorial .more{margin-top:clamp(32px,5vw,64px);max-width:60ch}
+@media(max-width:800px){.oys-own #close .faq-editorial{grid-template-columns:1fr;gap:32px;padding:64px 0}.oys-own #close .faq-editorial-heading{position:static;display:block}.oys-own #close .faq-editorial .faq-h{max-width:none}.oys-own #close .faq-index{display:none}}
+@media(prefers-reduced-motion:reduce){.oys-own #close .faq-editorial *{transition:none!important}}
+
+/* White FAQ only. Extend its background through the inherited section top padding, without moving content or recoloring the finale. */
+.oys-own #close .faq-editorial{color:#14252d;}
+.oys-own #close .faq-editorial::before{background:#fff;top:calc(-1 * var(--pad,32px));}
+.oys-own #close .faq-editorial .faq-h{color:#14252d;}
+.oys-own #close .faq-editorial .faq-toggle{color:#14252d;}
+.oys-own #close .faq-editorial .faq-toggle[aria-expanded=true]{color:#886318;}
+.oys-own #close .faq-editorial .faq-answer-inner,.oys-own #close .faq-editorial .more{color:#344851;}
+.oys-own #close .faq-editorial .faq-plus,.oys-own #close .faq-editorial .more a.link{color:#257985;}
+.oys-own #close .faq-editorial .faq-toggle:focus-visible{outline-color:#257985;}
+.oys-own #close .faq-editorial .faq-index{color:#257985;}
+.oys-own #close{border-top-color:transparent;}

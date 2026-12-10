@@ -1,0 +1,21 @@
+/* Isolated exit sequence: B07 to B08. No changes to the existing receipt timeline. */
+#campus-handoff-space{height:85svh;pointer-events:none}
+#signature-curtain{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;visibility:hidden;isolation:isolate}
+#signature-curtain.is-active{visibility:visible}
+#signature-curtain .curtain-backing{position:absolute;inset:0;background:#000;opacity:0}
+#signature-curtain .curtain-panel{position:absolute;top:0;width:56%;height:100%;will-change:transform;backface-visibility:hidden}
+#signature-curtain .curtain-gold{left:0;clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%);background:linear-gradient(135deg,#38260F 0%,#B78B37 30%,#F7DA70 55%,#936412 100%);transform:translate3d(-105%,0,0)}
+#signature-curtain .curtain-aqua{right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22% 50%);background:linear-gradient(225deg,#0C303E 0%,#57B5C3 30%,#8DDBE3 55%,#226880 100%);transform:translate3d(105%,0,0)}
+html.campus-handoff-active #b07 .arrive-stage{--arr:var(--handoff-copy,1)}
+html.campus-handoff-active #b07 #sign-cta{opacity:var(--handoff-copy,1)!important;pointer-events:none!important}
+html.campus-handoff-active :is(.top,.ctabar){opacity:var(--handoff-nav,1);pointer-events:none}
+html.campus-handoff-active #b07 :is(.arrive-top,.arrive-foot){pointer-events:none}
+@media(prefers-reduced-motion:reduce){#campus-handoff-space,#signature-curtain{display:none!important}}
+
+/* Dedicated reveal runway: keep the real receipt stage pinned at its initial state
+   while the original geometric curtain reopens. Preserve its original active span. */
+@media (prefers-reduced-motion: no-preference){
+ html.js-motion.tail-motion #tail #tear[data-scene]{height:calc(100svh + var(--span)*1svh + 33svh)}
+}
+
+/* The incoming stage remains rendered; only the curtain covers it. */
